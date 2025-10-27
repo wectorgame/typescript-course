@@ -73,39 +73,62 @@
 // const px1 = emToPx<number>(1)
 // const px2 = emToPx<string>('1em')
 
-const config = {
-  setting: '43214231',
-  api: '42134123',
+// const config = {
+//   setting: '43214231',
+//   api: '42134123',
+// }
+
+// function test<T extends keyof typeof config>(key: T) {}
+
+// test('setting')
+// test('api')
+
+// const getValueFromOBject = <T extends object, R extends keyof T>(
+//   obj: T,
+//   key: R
+// ) => {
+//   return obj[key]
+// }
+
+// const alex = {
+//   id: 1,
+//   name: 'alex',
+//   age: 20,
+//   hasCar: true,
+// }
+
+// getValueFromOBject(alex, 'name')
+
+// function updateValue<
+//   Obj extends object,
+//   Key extends Exclude<keyof Obj, 'id'>,
+//   Value extends Obj[Key],
+//   defaultValue extends Obj[Exclude<keyof Obj, 'id'>]
+// >(obj: Obj, key: Key, value: Value, defaultValue: defaultValue) {
+//   obj[key] = value
+// }
+
+// updateValue(alex, 'name', 'asddsa', 312312)
+
+function createConfig<T>(config: T): T {
+  return config
 }
 
-function test<T extends keyof typeof config>(key: T) {}
+const config = createConfig({
+  url: 'https://example.com',
+  method: 'GET',
+} as const)
 
-test('setting')
-test('api')
+const config2 = createConfig(['dark', 'light'] as const)
 
-const getValueFromOBject = <T extends object, R extends keyof T>(
-  obj: T,
-  key: R
-) => {
-  return obj[key]
+config2[0]
+
+function extendConfig<T>(config: T): T & { extend: true } {
+  return { ...config, extend: true }
 }
 
-const alex = {
-  id: 1,
-  name: 'alex',
-  age: 20,
-  hasCar: true,
-}
+const cfg1 = extendConfig({
+  status: 'ok',
+})
 
-getValueFromOBject(alex, 'name')
 
-function updateValue<
-  Obj extends object,
-  Key extends Exclude<keyof Obj, 'id'>,
-  Value extends Obj[Key],
-  defaultValue extends Obj[keyof Obj]
->(obj: Obj, key: Key, value: Value, defaultValue: defaultValue) {
-  obj[key] = value
-}
-
-updateValue(alex, 'name', 'asddsa', 'asas')
