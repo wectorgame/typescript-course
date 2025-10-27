@@ -110,25 +110,38 @@
 
 // updateValue(alex, 'name', 'asddsa', 312312)
 
-function createConfig<T>(config: T): T {
-  return config
-}
+// function createConfig<T>(config: T): T {
+//   return config
+// }
 
-const config = createConfig({
-  url: 'https://example.com',
-  method: 'GET',
-} as const)
+// const config = createConfig({
+//   url: 'https://example.com',
+//   method: 'GET',
+// } as const)
 
-const config2 = createConfig(['dark', 'light'] as const)
+// const config2 = createConfig(['dark', 'light'] as const)
 
-config2[0]
+// config2[0]
 
-function extendConfig<T>(config: T): T & { extend: true } {
-  return { ...config, extend: true }
-}
+// function extendConfig<T>(config: T): T & { extend: true } {
+//   return { ...config, extend: true }
+// }
 
-const cfg1 = extendConfig({
-  status: 'ok',
-})
+// const cfg1 = extendConfig({
+//   status: 'ok',
+// })
 
+// function customService<T extends string>(keys: T[]) {
+//   function save(key: T, data) {}
+//   function getData(key: T) {
 
+//     //logic
+//    /
+//   }
+//   return { save, getData }
+// }
+
+// const serviceUtils = customService(['userId', 'videoId'])
+
+// serviceUtils.save('usewqerId1212', {})
+// serviceUtils.getData('usesrId333')
