@@ -91,6 +91,7 @@ const getValueFromOBject = <T extends object, R extends keyof T>(
 }
 
 const alex = {
+  id: 1,
   name: 'alex',
   age: 20,
   hasCar: true,
@@ -98,8 +99,12 @@ const alex = {
 
 getValueFromOBject(alex, 'name')
 
-function updateValue(obj, key, value) {
+function updateValue<
+  Obj extends object,
+  Key extends Exclude<keyof Obj, 'id'>,
+  Value extends Obj[Key]
+>(obj: Obj, key: Key, value: Value) {
   obj[key] = value
 }
 
-updateValue(alex, 'name', 30)
+updateValue(alex, 'name', 'asddsa')
