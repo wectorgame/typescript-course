@@ -102,9 +102,10 @@ getValueFromOBject(alex, 'name')
 function updateValue<
   Obj extends object,
   Key extends Exclude<keyof Obj, 'id'>,
-  Value extends Obj[Key]
->(obj: Obj, key: Key, value: Value) {
+  Value extends Obj[Key],
+  defaultValue extends Obj[keyof Obj]
+>(obj: Obj, key: Key, value: Value, defaultValue: defaultValue) {
   obj[key] = value
 }
 
-updateValue(alex, 'name', 'asddsa')
+updateValue(alex, 'name', 'asddsa', 'asas')
