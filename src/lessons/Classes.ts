@@ -131,12 +131,47 @@ class Admin implements AbstractUser {
 
 new User('alex', 20).getInfo()
 
+abstract class BasicVideo {
+  constructor(
+    public id: string,
+    public title: string,
+    public duration: number
+  ) {}
+  getInfo() {
+    return `${this.id} ${this.title} ${this.duration}`
+  }
 
+  abstract play: () => void
+}
 
-const video3 = new YoutubeVideo('Котята', 5)
+class YoutubeVideo extends BasicVideo {
+  play = () => {
+    console.log('play')
+  }
+
+  addToPlayList = (name: string) => {
+    console.log('addToPlayList', name)
+  }
+}
+
+class ShortVideo extends BasicVideo {
+  constructor(
+    public id: string,
+    public title: string,
+    public duration: number
+  ) {
+    super(id, title, duration)
+  }
+
+  play = () => {
+    console.log('playShort')
+  }
+}
+
+const video3 = new YoutubeVideo('1', 'Котята', 5)
 
 video3.play()
 video3.addToPlayList('TS')
 
-const short1 = new ShortVideo('Котята', 5)
+const short1 = new ShortVideo('2', 'Котята', 5)
 short1.play()
