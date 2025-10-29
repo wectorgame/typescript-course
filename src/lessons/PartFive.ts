@@ -161,4 +161,64 @@ type test4 = IsIpAddress<'127.0.0.1'>
 //   },
 // ])
 
+// type DeepPartial<T> = {
+//   [K in keyof T]?: T[K] extends Record<string, unknown>
+//     ? DeepPartial<T[K]>
+//     : T[K]
+// }
 
+// type User8 = {
+//   name: string
+//   details: {
+//     age: number
+//     address: {
+//       city: string
+//     }
+//   }
+// }
+
+// type PartialUser8 = DeepPartial<User8>
+
+// const test123: PartialUser8 = {
+//   name: 'alex',
+//   details: {
+//     age: 20,
+//     address: {
+//       city: 'Moscow',
+//     },
+//   },
+// }
+
+type Statuses = 'success' | 'error' | 'pending'
+
+function renderGoodStatus(obj: Extract<Statuses, 'success'>) {
+  console.log('Good status')
+}
+
+type t0 = Exclude<'a' | 'b' | 'c', 'b'>
+type t1 = Extract<'a' | 'b' | 'c', 'b'>
+
+type FullData = {
+  userName: string | null
+}
+
+type Nullish = undefined | null
+
+type SecondComponentType = {
+  userName: Exclude<FullData['userName'], Nullish>
+}
+
+type Success = {
+  name: string
+  status: 200
+  hasCar: boolean
+}
+
+type ErrorData = {
+  text: string
+  status: 400 | 500
+}
+
+type Result = Success | ErrorData
+
+type Test = Exclude<Result, { hasCar: boolean }>
