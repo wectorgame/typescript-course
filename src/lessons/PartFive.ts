@@ -189,36 +189,36 @@ type test4 = IsIpAddress<'127.0.0.1'>
 //   },
 // }
 
-type Statuses = 'success' | 'error' | 'pending'
+// type Statuses = 'success' | 'error' | 'pending'
 
-function renderGoodStatus(obj: Extract<Statuses, 'success'>) {
-  console.log('Good status')
-}
+// function renderGoodStatus(obj: Extract<Statuses, 'success'>) {
+//   console.log('Good status')
+// }
 
-type t0 = Exclude<'a' | 'b' | 'c', 'b'>
-type t1 = Extract<'a' | 'b' | 'c', 'b'>
+// type t0 = Exclude<'a' | 'b' | 'c', 'b'>
+// type t1 = Extract<'a' | 'b' | 'c', 'b'>
 
-type FullData = {
-  userName: string | null
-}
+// type FullData = {
+//   userName: string | null
+// }
 
-type Nullish = undefined | null
+// type Nullish = undefined | null
 
-type SecondComponentType = {
-  userName: Exclude<FullData['userName'], Nullish>
-}
+// type SecondComponentType = {
+//   userName: Exclude<FullData['userName'], Nullish>
+// }
 
-type Success = {
-  name: string
-  status: 200
-  hasCar: boolean
-}
+// type Success = {
+//   name: string
+//   status: 200
+//   hasCar: boolean
+// }
 
-type ErrorData = {
-  text: string
-  status: 400 | 500
-}
+// type ErrorData = {
+//   text: string
+//   status: 400 | 500
+// }
 
-type Result = Success | ErrorData
+// type Result = Success | ErrorData
 
-type Test = Exclude<Result, { hasCar: boolean }>
+// type Test = Exclude<Result, { hasCar: boolean }>
