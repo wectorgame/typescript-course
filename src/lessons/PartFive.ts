@@ -56,3 +56,107 @@ type IsIpAddress<T> = T extends `${number}.${number}.${number}.${number}`
   ? true
   : false
 type test4 = IsIpAddress<'127.0.0.1'>
+
+//индексные типы
+
+// type Obj = {
+//   name: string
+//   age: number
+// }
+
+// type Test1 = Obj[keyof Obj]
+
+// type Tuple = [number, string, boolean]
+
+// const Arr: Tuple = [1, '2', true]
+
+// type Test5 = (typeof Arr)[0]
+
+// const users = [1234, 'alex', 'bob', 'john'] as const
+
+// type Test6 = (typeof users)[number]
+
+// function customService<const T extends unknown[]>(keys: T) {
+//   function save<D>(key: T[number], data: D) {}
+//   function get(key: T[number]) {}
+
+//   return { save, get }
+// }
+
+// const serviceUtils = customService(['user', 'admin', 1] as const)
+
+// serviceUtils.save('user', { name: 'alex', age: 20 })
+
+// promise
+
+// function getUser() {
+//   return Promise.resolve({ name: 'alex', age: 20 })
+// }
+
+// const test = getUser()
+
+// function renderUser(users: Awaited<ReturnType<typeof getUser>>) {
+//   console.log(users)
+// }
+
+// function promiseWrapper<T>(promise: Promise<T>) {
+//   return promise.then((data) => transform(data))
+// }
+
+// const prom = newPromise<string>((resolve) => {
+//   resolve('Hello')
+// })
+
+// promiseWrapper(getUser())
+
+// satisfies
+
+// type PossibleUser = {
+//   name: string | { first: string; last: string }
+//   age: number | string
+// }
+
+// const myUser = {
+//   name: 'alex',
+//   age: 20,
+// } satisfies PossibleUser
+
+// myUser.age + 50
+
+// type Colors = 'red' | 'green' | 'blue'
+// type RGB = [red: number, green: number, blue: number]
+// const palette = {
+//   red: [255, 0, 0],
+//   green: '#00ff00',
+//   blue: [0, 0, 255],
+//   //  ~~~~ The typo is now correctly detected
+// } satisfies Record<Colors, string | RGB>
+// // But we now have an undesirable error here - 'palette.green' "could" be of type RGB and
+// // property 'toUpperCase' does not exist on type 'string | RGB'.
+// const greenNormalized = palette.green.toUpperCase()
+
+// recursive types
+
+type PossibleData =
+  | string
+  | number
+  | boolean
+  | PossibleData[]
+  | { [key: string]: PossibleData }
+  | (() => void)
+
+function parseData(data: PossibleData) {}
+
+parseData(1)
+parseData('1')
+parseData(true)
+parseData([1, 2, 3])
+parseData({ name: 'alex', age: 20 })
+parseData([
+  () => {
+    console.log('Hello')
+  },
+  () => {
+    console.log('Hello')
+  },
+])
