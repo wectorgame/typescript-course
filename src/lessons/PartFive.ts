@@ -137,26 +137,28 @@ type test4 = IsIpAddress<'127.0.0.1'>
 
 // recursive types
 
-type PossibleData =
-  | string
-  | number
-  | boolean
-  | PossibleData[]
-  | { [key: string]: PossibleData }
-  | (() => void)
+// type PossibleData =
+//   | string
+//   | number
+//   | boolean
+//   | PossibleData[]
+//   | { [key: string]: PossibleData }
+//   | (() => void)
 
-function parseData(data: PossibleData) {}
+// function parseData(data: PossibleData) {}
 
-parseData(1)
-parseData('1')
-parseData(true)
-parseData([1, 2, 3])
-parseData({ name: 'alex', age: 20 })
-parseData([
-  () => {
-    console.log('Hello')
-  },
-  () => {
-    console.log('Hello')
-  },
-])
+// parseData(1)
+// parseData('1')
+// parseData(true)
+// parseData([1, 2, 3])
+// parseData({ name: 'alex', age: 20 })
+// parseData([
+//   () => {
+//     console.log('Hello')
+//   },
+//   () => {
+//     console.log('Hello')
+//   },
+// ])
+
+
